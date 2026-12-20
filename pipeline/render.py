@@ -128,7 +128,7 @@ def frame(k, src, pha, fgr):
     ts = sf / T.FPS
     to = k / T.FPS
     z = zoom_at(ts)
-    img = aroll(src, pha, fgr, z)
+    img = warp(src, z)   # original background (no replacement)
     # full-screen B-roll
     for name, t0, t1 in E.BROLL:
         if t0 <= ts <= t1:
